@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Travel Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f6f8fa; }
+        header { background: #3498db; color: #fff; padding: 20px 0; text-align: center; }
+        main { max-width: 700px; margin: 30px auto; background: #fff; padding: 25px 30px; border-radius: 8px; box-shadow: 0 2px 8px #0001; }
+        h1 { margin: 0; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        label { font-weight: bold; }
+        input, select, textarea { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #3498db; color: #fff; padding: 10px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #217dbb; }
+        .itinerary { margin-top: 35px; }
+        .trip-card { background: #e3f1fa; padding: 14px 18px; border-radius: 6px; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Travel Planner</h1>
+        <p>Plan your next adventure with ease!</p>
+    </header>
+    <main>
+        <form id="plannerForm">
+            <label for="destination">Destination:</label>
+            <input type="text" id="destination" name="destination" required placeholder="e.g. Paris, France">
+
+            <label for="dates">Travel Dates:</label>
+            <input type="text" id="dates" name="dates" required placeholder="e.g. 2025-10-01 to 2025-10-10">
+
+            <label for="travelers">Number of Travelers:</label>
+            <input type="number" min="1" id="travelers" name="travelers" required value="1">
+
+            <label for="activities">Planned Activities:</label>
+            <textarea id="activities" name="activities" rows="3" placeholder="e.g. Sightseeing, museum visits, local food"></textarea>
+
+            <label for="accommodation">Accommodation Type:</label>
+            <select id="accommodation" name="accommodation">
+                <option>Hotel</option>
+                <option>Hostel</option>
+                <option>Airbnb</option>
+                <option>Camping</option>
+                <option>Other</option>
+            </select>
+
+            <button type="submit">Add to Itinerary</button>
+        </form>
+
+        <section class="itinerary" id="itinerary">
+            <h2>Your Trip Itinerary</h2>
+            <!-- Planned trips will appear here -->
+        </section>
+    </main>
+    <script>
+        const form = document.getElementById('plannerForm');
+        const itinerary = document.getElementById('itinerary');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const destination = form.destination.value;
+            const dates = form.dates.value;
+            const travelers = form.travelers.value;
+            const activities = form.activities.value;
+            const accommodation = form.accommodation.value;
+
+            const card = document.createElement('div');
+            card.className = 'trip-card';
+            card.innerHTML = `
+                <strong>Destination:</strong> ${destination} <br>
+                <strong>Dates:</strong> ${dates} <br>
+                <strong>Travelers:</strong> ${travelers} <br>
+                <strong>Activities:</strong> ${activities || "None specified"} <br>
+                <strong>Accommodation:</strong> ${accommodation}
+            `;
+
+            itinerary.appendChild(card);
+            form.reset();
+        });
+    </script>
+</body>
+</html>
